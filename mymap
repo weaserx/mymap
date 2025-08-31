@@ -1,0 +1,15 @@
+#!/bin/bash
+echo "welcome to my auto nmaper"
+
+target=$1
+
+ports=$(cat nmap | grep -oP "\d+/tcp" nmap | sort -u | sed 's/[/tcp]//g')
+
+lined_ports=$(echo $ports | tr '\n' ',')
+lined_ports=$(echo $lined_ports | tr ' ' ',')
+lined_ports=${lined_ports%,}
+
+echo "$lined_ports"
+echo "Running Nmap for Found Ports"
+
+nmap -p $lined_ports -sCV $target | tee final_nmap_$target.txt
